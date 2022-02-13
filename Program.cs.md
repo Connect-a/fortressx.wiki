@@ -1,4 +1,5 @@
 [win-x64](files/hoge.exe)  
+destってフォルダにエクスポートされる。先頭がUnityFSって読めた場合、変換しない。
 ex)  
 >./hoge.exe ./target "hogehoge" 8  
 
