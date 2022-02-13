@@ -1,4 +1,4 @@
-[win-x86](files/hoge.exe)  
+[win-x64](files/hoge.exe)  
 ex)  
 >./hoge.exe ./target "hogehoge" 8  
 
