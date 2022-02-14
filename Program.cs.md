@@ -5,7 +5,7 @@ ex)
 
 >./hoge.exe <フォルダを指定> "<キーを指定>" <カットサイズを指定>  
 
-```
+```cs
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -40,7 +40,6 @@ namespace hoge
           Console.WriteLine(state);
         }
 
-        file.Position = cutSize;
         var k = Encoding.UTF8.GetBytes(key + (file.Length - cutSize).ToString());
         var digest = MD5.Create().ComputeHash(k);
 
@@ -48,17 +47,14 @@ namespace hoge
         var destPath = Path.Combine(dest.FullName, path);
         Directory.CreateDirectory(Path.GetDirectoryName(destPath));
         using var o = File.Create(destPath);
-        foreach (var b in XORdecrypt(file, digest)) o.WriteByte(b);
-      }
-    }
 
-    public static IEnumerable<byte> XORdecrypt(FileStream stream, byte[] key)
-    {
-      for (int i = 0; i < stream.Length; i++)
-      {
-        int n = stream.ReadByte();
-        if (n == -1) yield break;
-        yield return (byte)(n ^ key[i % key.Length]);
+        file.Position = cutSize;
+        for (int i = 0; i < file.Length; i++)
+        {
+          int n = file.ReadByte();
+          if (n == -1) break;
+          o.WriteByte((byte)(n ^ digest[i % digest.Length]));
+        }
       }
     }
   }
